@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LineWise — NFL, NBA &amp; MLB Picks, Odds &amp; Sportsbook Comparison</title>
+  <meta name="description" content="Prototype sports betting editorial site covering NFL, NBA and MLB: today's picks, odds comparison, player props and sportsbook reviews." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M7 21l6-7 5 4 7-9' stroke='%2310b981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>21+ only. Please gamble responsibly. Call 1-800-GAMBLER.</span>
+      <span class="topbar-right">Prototype demo · Odds and offers are illustrative</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="LineWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="7" fill="#0f172a"/><path d="M7 21l6-7 5 4 7-9" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">Line<span>Wise</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/nfl" data-nav="nfl">NFL</a>
+        <a href="#/nba" data-nav="nba">NBA</a>
+        <a href="#/mlb" data-nav="mlb">MLB</a>
+        <a href="#/picks" data-nav="picks">Today's Picks</a>
+        <a href="#/odds" data-nav="odds">Odds</a>
+        <a href="#/props" data-nav="props">Props</a>
+        <a href="#/sportsbooks" data-nav="sportsbooks">Sportsbooks</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill" id="statusPill" data-state="loading" title="Data source status"><span class="dot"></span><span id="statusText">Loading data…</span></span>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button" title="Refresh data from ESPN">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hide-sm">Refresh Data</span>
+        </button>
+        <button class="btn btn-primary btn-sm slip-toggle" id="slipToggle" type="button" aria-controls="betSlip" aria-expanded="false">
+          Bet Slip <span class="slip-count" id="slipCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand"><span class="brand-text">Line<span>Wise</span></span></div>
+        <p>Independent picks, odds comparison and sportsbook reviews for NFL, NBA and MLB fans.</p>
+      </div>
+      <div>
+        <h4>Sports</h4>
+        <a href="#/nfl">NFL</a><a href="#/nba">NBA</a><a href="#/mlb">MLB</a>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <a href="#/picks">Today's Picks</a><a href="#/odds">Odds Comparison</a><a href="#/props">Player Props</a><a href="#/sportsbooks">Sportsbook Reviews</a>
+      </div>
+      <div>
+        <h4>Responsible Gaming</h4>
+        <p>21+ only. If you or someone you know has a gambling problem, call or text <strong>1-800-GAMBLER</strong>.</p>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p><strong>Prototype / demo notice:</strong> LineWise is a front-end mockup. Odds, lines, picks, props, ratings and welcome offers shown here are for prototype and demonstration purposes only and may be simulated. Sportsbook names are used for illustration; buttons are placeholder affiliate-style CTAs and do not link to real sportsbooks. Nothing on this site is betting advice.</p>
+      <p>© 2026 LineWise Demo · Must be 21 or older and located where sports betting is legal.</p>
+    </div>
+  </footer>
+
+  <aside class="bet-slip" id="betSlip" aria-label="Mock bet slip" aria-hidden="true">
+    <div class="slip-head">
+      <h2>Mock Bet Slip</h2>
+      <button class="icon-btn" id="slipClose" type="button" aria-label="Close bet slip">&times;</button>
+    </div>
+    <div class="slip-body" id="slipBody"></div>
+  </aside>
+  <div class="slip-backdrop" id="slipBackdrop" hidden></div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 id="modalTitle">Placeholder affiliate link</h3>
+      <p id="modalText"></p>
+      <p class="modal-fine">Demo only · 21+ · Please gamble responsibly · 1-800-GAMBLER</p>
+      <button class="btn btn-primary" id="modalOk" type="button">Got it</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
